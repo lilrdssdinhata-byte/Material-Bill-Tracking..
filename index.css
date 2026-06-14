@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@media print {
+  /* Complete Reset: Disable page size and layout constraints to allow multi-page flow print */
+  html, body, #root, #rdss-app-root {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow: visible !important;
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide headers, sidebar elements, bottom bar navigation, and interactive triggers */
+  header,
+  aside,
+  #sidebar-hover-trigger-zone,
+  .print\:hidden {
+    display: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    opacity: 0 !important;
+  }
+
+  /* Reset main viewport padding and make it take full flow height */
+  main {
+    flex-1: none !important;
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    padding-bottom: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Expand print-ready container sheet to occupy 100% page width */
+  .max-w-4xl {
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Preserve table borders and colors beautifully */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background-color: transparent;
+  }
+
+  .bg-slate-50 {
+    background-color: #f8fafc !important;
+  }
+
+  .bg-slate-100 {
+    background-color: #f1f5f9 !important;
+  }
+
+  .bg-orange-50\/20 {
+    background-color: rgba(254, 243, 199, 0.15) !important;
+  }
+
+  .bg-red-50\/20 {
+    background-color: rgba(254, 226, 226, 0.15) !important;
+  }
+
+  .bg-\[\#0F4C81\]\/5 {
+    background-color: rgba(15, 76, 129, 0.05) !important;
+  }
+
+  .bg-\[\#0F4C81\]\/15 {
+    background-color: rgba(15, 76, 129, 0.15) !important;
+  }
+
+  /* Avoid row splits mid-page */
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  footer {
+    display: none !important;
+  }
+}
